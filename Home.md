@@ -40,3 +40,34 @@ Once unlocked, a virtual storage directory will appear where you can securely st
 > ![WARNING]
 > To ensure your files are encrypted, they must be placed inside the virtual storage directory. Files placed directly into the folder where the vault was created, or inside the "content" folder, will not be encrypted and potentially lead to data corruption.
 
+
+## Authentication Methods
+
+SecureFolderFS offers a range of authentication methods to suit your preferences. In addition to configuring a primary credential, you can optionally set up two-factor authentication or complement your primary login method (see *Complementing Primary Credentials* below).
+
+### Available Login Methods
+Supported authentication methods include:
+- Password
+- Key file
+- Windows Hello
+- Android Biometrics
+- Apple Face ID, Touch ID
+- YubiKey (coming soon)
+
+### Complementing Primary Credentials (*coming soon*)
+For added convenience, you can set up an alternative authentication method to use alongside your primary one. To enable this, choose your preferred secondary method and select the "Complementation" checkbox. You will then be able to log into your vault using either method.
+
+### Cryptographic Keys Preservation
+Be aware that disabling or modifying biometric authentication methods through your system settings may invalidate associated cryptographic keys, making vault access impossible without recovery:
+
+- **Windows Hello** – Changing or disabling Windows Hello in your system settings will invalidate stored keys in the Trusted Platform Module (TPM), preventing vault access.
+
+
+- **Apple Face ID, Touch ID** – Modifying these settings will invalidate keys stored in the Secure Enclave, locking you out of your vault.
+
+
+- **Android Biometrics** – Adjusting biometric settings may invalidate keys in the Android Keystore System, resulting in loss of vault access.
+
+> ![IMPORTANT]
+> To avoid these issues, either remove the associated authentication method beforehand from 'Vault Properties' or use your Recovery Key to reset your credentials.
+
