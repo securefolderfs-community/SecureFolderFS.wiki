@@ -1,4 +1,4 @@
-# Welcome to SecureFolderFS
+## Welcome to SecureFolderFS
 SecureFolderFS is a privacy-first data protection tool that allows you to create encrypted file containers — called vaults — which behave like regular folders or drives on your device. These vaults protect your sensitive data through modern cryptographic algorithms while remaining easy, transparent to access and use across platforms like Windows, macOS, Linux, Android, and iOS.
 
 Vaults are encrypted locally, and their content is never sent or synced unless you do so yourself, giving you full control over your data.
@@ -70,4 +70,90 @@ Be aware that disabling or modifying biometric authentication methods through yo
 
 > ![IMPORTANT]
 > To avoid these issues, either remove the associated authentication method beforehand from 'Vault Properties' or use your Recovery Key to reset your credentials.
+
+## Security considerations
+This section outlines key security practices and features you should be aware of when using the app.
+
+### Handling of Recovery Keys
+When you create a new vault, a private, unique, and immutable Recovery Key is generated. This key is used exclusively to regain access to that specific vault and can be used at any time to recover or reset your associated credentials.
+
+It is strongly recommended that you securely save, print, or write down the Recovery Key and store it in a safe location. Alternatively, you may store it on an external device such as a USB drive — ensuring in all cases that only you have access to it.
+
+> ![NOTE]
+> If a Recovery Key is ever compromised, you must create a new vault, which will generate a new Recovery Key.
+
+> ![WARNING]
+> If you lose your Recovery Key, you will not be able to regain access to your vault in case you lose or forget your credentials. Data recovery is impossible without the recovery credentials.
+
+### Protecting Access Credentials
+In addition to Recovery Keys, the security of your access credentials is critical. Use strong, unique passwords for each vault and avoid reusing passwords across different services. Where supported, enable biometric authentication or hardware keys to enhance security.
+
+Never share your login credentials with anyone. The application does not store plaintext passwords, and even developers cannot retrieve your vault contents without your attestation.
+
+## Migrating Vaults
+Before a vault is unlocked, its configuration files are read — including the version it was created with. If the vault uses outdated features, a migration prompt will appear. You can then choose to migrate the vault to the next major version by entering your credentials within the app.
+
+> ![WARNING]
+> Migrating a vault will modify its configuration files and, in some cases, the encrypted data itself. Always create a backup before starting the migration process.
+
+### Proceeding with Migration
+To access your vault, its configuration version must match the format supported by SecureFolderFS. If migration is available, you must complete it to continue. Alternatively, you can downgrade to an older version of SecureFolderFS that supports your current vault format.
+
+If the app cannot read the vault configuration and does not offer a migration option, you may be using an outdated version of SecureFolderFS. In that case, please update to the latest version.
+
+### New features in Vault V3
+Added support for Base4K name encoding to combat long file names
+Added support for the Recycle Bin feature
+Added support for Android Biometrics authentication
+Added support for Face ID and Touch ID authentication
+Added support for complementing the configured first-stage authentication method
+Dramatically improved unlocking performance thanks to adjusted Argon2id KDF parameters
+
+### New features in Vault V2
+Added support for Key File authentication
+Added support for Windows Hello authentication
+Added support for the second-stage login method
+
+## File System Providers
+SecureFolderFS supports a variety of file system providers, enabling flexible integration across platforms. By default, the application automatically selects the most suitable provider when unlocking a vault based on the current platform. However, you can override this behavior by choosing a preferred file system provider in the application settings.
+
+### Windows
+- WebDAV Server
+- Dokany - Requires Dokany v2.3.0 or later to be installed manually
+- Windows Projected File System - coming soon
+
+### Linux
+- WebDAV Server
+- FUSE
+
+### macOS
+- WebDAV Server
+- FUSE for macOS - coming soon
+
+### Android
+- Built-in file browser
+- Android Storage Access Framework (SAF) via `DocumentsProvider`
+
+### iOS
+- Built-in file browser
+- iOS File Provider via `NSFileProviderExtension`
+
+> ![NOTE]
+> On Android and iOS, users can browse their files using both available methods. However, choosing a different preferred file system provider is not supported on these platforms.
+
+### Comparing File System Features
+| Platform | File System Provider           | Performance | Integration | Setup Effort | Recommended Use Case                            |
+|----------|-------------------------------|-------------|-------------|---------------|--------------------------------------------------|
+| **Windows**  | WebDAV                        | ★★☆☆☆       | ★★★☆☆       | ★☆☆☆☆         | Quick access with minimal setup                 |
+|          | Dokany                        | ★★★★☆       | ★★★★★       | ★★★☆☆         | Full-featured access with higher performance    |
+|          | Projected File System (soon)  | ★★★★★       | ★★★★★       | ★★☆☆☆         | Future default for performance and integration  |
+| **Linux**    | WebDAV                        | ★★☆☆☆       | ★★★☆☆       | ★☆☆☆☆         | Lightweight, simple environments                |
+|          | FUSE                          | ★★★★☆       | ★★★★★       | ★★★☆☆         | Advanced setups with heavy usage                |
+| **macOS**    | WebDAV                        | ★★☆☆☆       | ★★★☆☆       | ★☆☆☆☆         | Basic file operations                           |
+|          | FUSE for macOS (soon)         | ★★★★☆       | ★★★★☆       | ★★☆☆☆         | Improved experience once available              |
+| **Android**  | Built-in File Browser         | ★★★☆☆       | ★★★★☆       | ★☆☆☆☆         | Best for most users; seamless in-app experience |
+|          | SAF via DocumentsProvider     | ★★☆☆☆       | ★★★★★       | ★☆☆☆☆         | When system-wide access is required             |
+| **iOS**      | Built-in File Browser         | ★★★☆☆       | ★★★★☆       | ★☆☆☆☆         | Default for typical in-app usage                |
+|          | iOS File Provider             | ★★★★☆       | ★★★★★       | ★☆☆☆☆         | When system-wide access is required   |
+
 
